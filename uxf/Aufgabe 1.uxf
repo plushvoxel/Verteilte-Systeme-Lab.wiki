@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<diagram program="umlet" version="14.3.0">
+  <zoom_level>9</zoom_level>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>0</x>
+      <y>333</y>
+      <w>315</w>
+      <h>117</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Class&gt;&gt;
+CMessageService
+--
+- clientDictionary: Map&lt;String, Client&gt;
+- messageID: int
+- TIMEOUT_MS: int
+--
++ nextMessage(String clientID): String
++ newMessage(String clientID, String message)
++ main(String[] args)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>306</x>
+      <y>342</y>
+      <w>63</w>
+      <h>27</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>50.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>216</x>
+      <y>468</y>
+      <w>225</w>
+      <h>54</h>
+    </coordinates>
+    <panel_attributes>Client
+--
++ messageQueue: Queue&lt;String&gt;
++ lastAccess: long</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>351</x>
+      <y>333</y>
+      <w>297</w>
+      <h>90</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Interface&gt;&gt;
+IMessageService
+--
+static final String REGISTRY_IDENTIFIER
+--
+nextMessage (String clientID): String
+newMessage (String clientID, String message)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>306</x>
+      <y>369</y>
+      <w>72</w>
+      <h>117</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=0..n</panel_attributes>
+    <additional_attributes>30.0;110.0;30.0;10.0;10.0;10.0</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates>
+      <x>684</x>
+      <y>306</y>
+      <w>234</w>
+      <h>279</h>
+    </coordinates>
+    <panel_attributes>&lt;&lt;Class&gt;&gt;
+CMessageClient
+--
+- messageService: IMessageService
+- clientID: String
+- timeline: Timeline
+- textFieldInput: TextField
+- textFieldHost: TextField
+- buttonSend: Button
+- buttonConnect: Button
+- listViewOutput: ListView
+--
++ main(String[] args)
++ start(Stage stage)
++ stop()
+- pollMessages()
+- listViewOutputWrite(String string)
+/GUI event handlers/
+- connect(ActionEvent e)
+- void send(ActionEvent e)
+</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates>
+      <x>639</x>
+      <y>342</y>
+      <w>63</w>
+      <h>36</h>
+    </coordinates>
+    <panel_attributes>lt=&lt;-
+m1=1</panel_attributes>
+    <additional_attributes>10.0;10.0;50.0;10.0</additional_attributes>
+  </element>
+</diagram>
